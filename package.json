@@ -1,0 +1,53 @@
+{
+  "name": "my-gsc",
+  "private": true,
+  "version": "0.0.1",
+  "main": "src/main/main.js",
+  "license": "Apache License 2.0",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=dev concurrently vite \"electron .\"",
+    "dist": "cross-env NODE_ENV=prod vite build && electron-builder",
+    "build": "cross-env NODE_ENV=prod vite build",
+    "pack": "cross-env NODE_ENV=prod electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "^8.0.1",
+    "element-plus": "^2.10.7",
+    "extract-zip": "^2.0.1",
+    "mitt": "^3.0.0",
+    "jszip": "^3.10.1",
+    "pinia": "^2.1.3",
+    "pinia-plugin-persist": "^1.0.0",
+    "sqlite3": "^5.1.7",
+    "vue": "^3.2.25",
+    "vue-router": "^4.0.14",
+    "vue-virtual-scroller": "^2.0.0-beta.8",
+    "vue3-lazyload": "^0.3.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "concurrently": "^7.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^35.1.4",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.3.5",
+    "wait-on": "^6.0.1"
+  },
+  "build": {
+    "appId": "xyz.hxl.mygsc",
+    "productName": "My",
+    "copyright": "Copyright © HXL2025",
+    "directories": {
+      "output": "output"
+    },
+    "win": {
+      "icon": "dist/favicon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true,
+      "deleteAppDataOnUninstall": true
+    }
+  }
+}
